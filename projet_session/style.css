@@ -1,0 +1,218 @@
+
+/* Couleurs du site */
+:root {
+  --cream: #F8F3E8;
+  --yellow: #FFF36A;
+  --blue: #4387E8;
+  --navy: #183A5A;
+  --white: #FFFFFF;
+}
+
+/* Fond et texte général */
+body {
+  background-color: var(--cream);
+  color: var(--navy);
+  font-family: "Lato", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Zone principale */
+.main-container {
+  max-width: 1050px;
+  padding: 35px 45px;
+  background-color: var(--white);
+  border-radius: 12px;
+}
+
+/* Titre principal */
+h1 {
+  color: var(--navy);
+  font-weight: 700;
+  border-bottom: 5px solid var(--yellow);
+  padding-bottom: 18px;
+  margin-bottom: 15px;
+}
+
+/* Titres des sections */
+h2 {
+  color: var(--navy);
+  font-weight: 700;
+  border-bottom: 2px solid var(--yellow);
+  padding-bottom: 10px;
+  margin-top: 40px;
+}
+
+h3, h4 {
+  color: var(--blue);
+  font-weight: 700;
+  margin-top: 25px;
+}
+
+/* Liens */
+a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+/* Table des matières */
+#TOC {
+  background-color: var(--cream);
+  border-left: 6px solid var(--yellow);
+  border-radius: 8px;
+  padding: 20px 25px;
+  margin: 25px 0 35px;
+}
+
+#TOC a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+#TOC a:hover {
+  color: var(--blue);
+}
+
+/* Tableaux */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 25px 0;
+}
+
+th {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 12px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #E5E0D6;
+}
+
+tr:nth-child(even) {
+  background-color: var(--cream);
+}
+
+/* Graphiques */
+.figure {
+  margin: 30px auto;
+  text-align: center;
+}
+
+/* Blocs de code */
+pre {
+  background-color: #F1F3F5;
+  border: 1px solid #DCE3EA;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+#ouvrir-menu {
+  background-color: #FFF36A !important;
+  color: #183A5A !important;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#ouvrir-menu:hover,
+#ouvrir-menu:focus,
+#ouvrir-menu:active {
+  background-color: #FFF36A !important;
+  color: #183A5A !important;
+}
+
+/* Pied de page */
+.footer {
+  color: var(--navy);
+}
+/* Bannière supérieure */
+.site-banner {
+  width: 100%;
+  height: 280px;
+  background-image: url("../projet_session/projet.png");
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  margin-bottom: 35px;
+}
+
+
+
+/* MENU LATERAL A DROITE */
+
+#menu-lateral {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  left: auto;
+  z-index: 9999;
+}
+
+#ouvrir-menu {
+  display: block;
+  background-color: #FFF36A !important;
+  color: #183A5A !important;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#ouvrir-menu:hover,
+#ouvrir-menu:focus,
+#ouvrir-menu:active {
+  background-color: #FFF36A !important;
+  color: #183A5A !important;
+}
+
+#contenu-menu {
+  display: none !important;
+  position: absolute;
+  top: 55px;
+  right: 0;
+  left: auto;
+  width: 280px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background-color: #F8F3E8;
+  border-right: 6px solid #FFF36A;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(24, 58, 90, 0.2);
+  box-sizing: border-box;
+}
+
+#contenu-menu.ouvert {
+  display: block !important;
+}
+
+#contenu-menu a {
+  display: block !important;
+  width: 100%;
+  padding: 10px 5px;
+  color: #183A5A !important;
+  text-decoration: none;
+  border-bottom: 1px solid #E5E0D6;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+
+#contenu-menu a:hover {
+  color: #4387E8 !important;
+  background-color: #FFF36A;
+}
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,324 @@
+---
+title: "L'évolution des dépenses militaires en Europe depuis 2014"
+author: "Florence Bédard"
+date: "Décembre 2026"
+output:
+  html_document:
+    toc: false
+    theme: readable
+    css: style.css
+---
+
+<div id="menu-lateral">
+  <button id="ouvrir-menu" aria-label="Ouvrir le menu">☰</button>
+
+  <
+<nav id="contenu-menu">
+  <h3>Navigation</h3>
+  <a href="#introduction">1. Introduction</a>
+<a href="#revue-de-la-littérature">2. Revue de la littérature</a>
+<a href="#hypothèses">3. Hypothèses</a>
+<a href="#outils-de-recherche-documentaire">4. Outils de recherche documentaire</a>
+<a href="#collecte-et-préparation-des-données">5. Collecte et préparation des données</a>
+<a href="#analyse-des-données">6. Analyse des données</a>
+<a href="#discussion">7. Discussion</a>
+<a href="#conclusion">8. Conclusion</a>
+<a href="#bibliographie">9. Bibliographie</a>
+</nav>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const bouton = document.getElementById("ouvrir-menu");
+  const menu = document.getElementById("contenu-menu");
+
+  bouton.addEventListener("click", function() {
+    menu.classList.toggle("ouvert");
+  });
+
+  menu.querySelectorAll("a").forEach(function(lien) {
+    lien.addEventListener("click", function(event) {
+      event.preventDefault();
+
+     const cible = document.getElementById(
+  decodeURIComponent(lien.getAttribute("href").substring(1))
+);
+
+      if (cible) {
+        cible.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+      menu.classList.remove("ouvert");
+    });
+  });
+});
+</script>
+
+</script>
+<div class="site-banner"></div>
+
+```{r configuration, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# 1. Introduction
+Question de recherche : De quelle manière les dépenses militaires de la France, de l’Allemagne et de la Pologne ont-elles évolué entre 2014 et 2024? Est-ce possible d’observer un changement après l’invasion russe de l’Ukraine en 2022 ?
+
+Mise en contexte : Depuis 2014, la sécurité européenne est marquée par les actions militaires de la Russie en Ukraine. La situation a débuté avec l’annexion de la Crimée ainsi que le début du conflit dans le Donbass, puis avec l’invasion à grande échelle de l’Ukraine en février 2022. Ces événements ont remis les questions de défense et de sécurité au centre des préoccupations des États européens et de l’OTAN. Dans ce contexte, les dépenses militaires constituent un indicateur intéressant afin d’observer la manière dont les États utilisent leurs ressources pour la défense. Toutefois, les réactions ne sont pas nécessairement pareilles d’un pays à l’autre. La proximité géographique avec la Russie et l’Ukraine, les priorités nationales et les engagements au sein de l’OTAN peuvent contribuer à expliquer les différences qui peuvent être observées.
+
+# 2. Revue de la littérature
+
+Revue de la littérature scientifique : Les recherches scientifiques portant sur les dépenses militaires européennes montrent qu’il y a eu une augmentation de l'effort de défense depuis l'annexion de la Crimée par la Russie en 2014. C’est une tendance qui a continué et même augmenté à la suite de l'invasion de l'Ukraine en 2022 (Tian et al., 2023). Dans leur analyse des dépenses militaires à partir des données du Stockholm International Peace Research Institute (SIPRI), ils soulignent que la détérioration de l'environnement sécuritaire européen a amené plusieurs États à annoncer des augmentations importantes de leurs budgets militaires. Les auteurs observent notamment que ceux qui ont une plus grande hausse sont souvent les pays les plus proches géographiquement de la Russie et de l'Ukraine. La Pologne constitue un exemple particulièrement intéressant puisque ses dépenses militaires ont atteint 16,6 milliards de dollars en 2022, soit une augmentation de 95 % par rapport à 2013.
+
+Cette relation entre la proximité géographique et l'augmentation des dépenses de défense est également examinée par Christie, Buts et Du Bois (2024). Leur étude montre que les États européens situés plus près de la Russie ont généralement augmenté leurs efforts de défense plus rapidement que les pays qui sont plus éloignés. Les auteurs soulignent toutefois que les réactions varient selon les pays et leur position stratégique. Ils identifient notamment la Pologne comme un cas qui se caractérise par un engagement important en matière de dépenses de défense.
+
+D'autres travaux permettent d'observer les différences entre les grandes puissances européennes. Lee, Komšić et Sims (2024) comparent les dépenses militaires de plusieurs pays européens entre 2019 et 2023. Leurs résultats montrent une augmentation importante des dépenses en Pologne, mais également en Allemagne et en France, quoique d'une ampleur différente. De leur côté, Seliuchenko et Panchenko (2023) observent une tendance générale à la hausse des dépenses militaires allemandes entre 2014 et 2022, malgré un léger recul en 2021, tandis que les dépenses françaises présentent une diminution ponctuelle en 2018.
+
+Dans l'ensemble, ces recherches suggèrent que les préoccupations grandissantes en termes de sécurité en Europe se sont accompagnées d'une augmentation des dépenses militaires, mais que cette évolution n'a pas été uniforme. La proximité géographique avec la Russie, les menaces et les priorités nationales semblent contribuer aux différences entre les choix et les plans des États. Ce projet s'inscrit dans cette littérature en comparant précisément la France, l'Allemagne et la Pologne sur une période commune allant de 2014 à 2024. Il vise à observer les différences entre leurs dépenses militaires et à déterminer si l'année 2022 correspond à une inflexion dans leur évolution.
+
+
+# 3. Hypothèses
+H1 — Il y a eu une augmentation des dépenses militaires par rapport au produit intérieur brut, qui est consacré aux dépenses militaires, en France, en Allemagne et en Pologne entre 2014 et 2024.
+
+H2 —La hausse des dépenses militaires a été plus importante en Pologne que dans d’autres pays d’Europe, en raison notamment de sa proximité géographique avec la Russie et l’Ukraine.
+
+H3 —Les trois pays présentent une augmentation plus marquée de leurs dépenses militaires après 2022 qu'au cours de la période précédente.
+
+Ces hypothèses seront examinées à partir de l’évolution annuelle des dépenses militaires exprimées en pourcentage du PIB. Cela permettra de comparer les tendances observées, et non de démontrer un lien de causalité direct entre un événement géopolitique et une décision budgétaire
+
+
+# 4. Outils de recherche documentaire
+Pour la recherche documentaire j’ai utilisé plusieurs outils numériques complémentaires. Consensus a été utilisé pour explorer la littérature scientifique à partir de questions formulées en langage naturel. L’outil m’a permis de repérer des articles pertinents et de dégager certaines tendances dans les résultats de recherche. Il a servi à identifier des travaux portant sur l'évolution des dépenses militaires européennes depuis 2014.Google Scholar a également été utile afin d'élargir la recherche et de repérer des publications universitaires pertinentes. Il permet de rechercher des articles scientifiques, de consulter leurs informations bibliographiques et de repérer d'autres travaux qui les citent. Ceci m’a permis de compléter les résultats obtenus avec Consensus et de diversifier les sources pour la revue de littérature. Enfin, Sofia, le moteur de recherche des bibliothèques de l'Université Laval, a été utilisé pour rechercher et consulter les ressources documentaires disponibles par l'intermédiaire de l'université. Zotero a également été utilisé pour organiser et conserver les références bibliographiques des articles que j’ai consultés. La combinaison de ces outils a permis de mener une recherche documentaire plus complète.
+
+# 5. Collecte et préparation des données
+Pour ce projet j’ai utilisé des données qui proviennent de la base de données Military Expenditure Database du Stockholm International Peace Research Institute (SIPRI). Un fichier Excel est téléchargeable sur leur site web et contient plusieurs séries statistiques sur les dépenses militaires des différents pays. Pour cette analyse, l'onglet « Share of GDP » a été retenu, puisqu'il présente les dépenses militaires en proportion du produit intérieur brut (PIB).
+
+La collecte porte sur trois pays européens, la France, l'Allemagne et la Pologne, pour la période allant de 2014 à 2024. Les données ont été extraites du fichier original, puis filtrées afin de conserver uniquement les pays, les années et l'indicateur correspondant à la question de recherche. Le jeu de données final comprend 33 observations, soit une observation pour chacun des trois pays sur les onze années étudiées.
+
+Le choix du pourcentage du PIB permet de comparer l'effort relatif consacré aux dépenses militaires par des pays dont les économies sont de tailles différentes. Il faut toutefois préciser que cet indicateur mesure la part de l'économie consacrée aux dépenses militaires et non les montants dépensés ou les capacités militaires réelles des États.
+
+## 5.1. Importation et préparation des données
+
+
+```{r preparation_donnees, include=FALSE}
+library(readxl)
+
+donnees_brutes <- read_excel(
+  "projet_session/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
+  sheet = "Share of GDP",
+  skip = 4
+)
+
+names(donnees_brutes) <- as.character(
+  unlist(donnees_brutes[1, ])
+)
+
+donnees_brutes <- donnees_brutes[-c(1, 2), ]
+
+pays_selectionnes <- donnees_brutes[
+  donnees_brutes$Country %in% c(
+    "France", "Germany", "Poland"
+  ),
+]
+
+resultat <- pays_selectionnes[
+  , c("Country", as.character(2014:2024))
+]
+
+donnees_finales <- data.frame(
+  pays = rep(resultat$Country, each = 11),
+  annee = rep(2014:2024, times = 3),
+  part_pib = as.numeric(
+    t(as.matrix(resultat[, -1]))
+  ) * 100
+)
+
+donnees_finales$pays <- factor(
+  donnees_finales$pays,
+  levels = c("France", "Germany", "Poland"),
+  labels = c("France", "Allemagne", "Pologne")
+)
+
+head(donnees_finales)
+```
+
+## 5.2 Vérification des données
+
+Les données ont été vérifiées afin de confirmer que le tableau contient les observations attendues, soit les dépenses militaires de la France, de l'Allemagne et de la Pologne entre 2014 et 2024. Le jeu de données comprend 33 observations, correspondant aux trois pays sur une période de 11 ans. Aucune valeur manquante n'a été détectée.
+
+```{r verification_donnees, include=FALSE}
+# Vérifier la structure du tableau
+str(donnees_finales)
+
+# Vérifier le nombre d'observations
+nrow(donnees_finales)
+
+# Vérifier les pays et les années
+unique(donnees_finales$pays)
+unique(donnees_finales$annee)
+
+# Vérifier les valeurs manquantes
+colSums(is.na(donnees_finales))
+```
+
+# 6. Analyse des données
+
+## 6.1. Méthode d'analyse
+L'analyse repose sur une approche descriptive et comparative des dépenses militaires de la France, de l'Allemagne et de la Pologne entre 2014 et 2024. À partir des données en pourcentage du PIB, l'évolution annuelle de chaque pays a été examinée afin d'identifier les principales tendances et les différences entre les trois. La période suivant 2022 a permis de déterminer si un changement dans les dépenses militaires est observable après l'invasion russe de l'Ukraine. Les données ont été traitées à l'aide du logiciel R et les résultats ont été représentés sous forme de graphique linéaire avec le package ggplot2. Cette méthode permet de comparer visuellement l'évolution des dépenses militaires, sans toutefois établir de lien de causalité direct entre les événements géopolitiques et les décisions budgétaires des États.
+
+## 6.2. Visualisation des résultats
+```{r graphique_lineaire, echo=FALSE}
+library(ggplot2)
+
+graphique <- ggplot(
+  donnees_finales,
+  aes(x = annee, y = part_pib, color = pays, group = pays)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_x_continuous(
+    breaks = seq(2014, 2024, by = 2),
+    expand = expansion(add = 0.5)
+  ) +
+  labs(
+    title = "Dépenses militaires en Europe (2014-2024)",
+    subtitle = "France, Allemagne et Pologne",
+    x = "Année",
+    y = "Dépenses militaires (% du PIB)",
+    color = "Pays"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(
+      size = 13,
+      face = "bold",
+      hjust = 0.5,
+      margin = margin(b = 20)
+    ),
+    plot.subtitle = element_text(
+      size = 11,
+      hjust = 0.5,
+      margin = margin(t = 10, b = 15)
+    ),
+    axis.title.x = element_text(margin = margin(t = 12)),
+    axis.text.x = element_text(size = 10),
+    plot.margin = margin(20, 20, 20, 20)
+  )
+
+graphique
+```
+
+
+
+```{r diagramme_barres, echo=FALSE}
+donnees_comparaison <- donnees_finales[
+  donnees_finales$annee %in% c(2014, 2024),
+]
+
+diagramme <- ggplot(
+  donnees_comparaison,
+  aes(x = pays, y = part_pib, fill = factor(annee))
+) +
+  geom_col(position = "dodge") +
+  scale_fill_manual(
+    values = c(
+      "2014" = "#FFF36A",
+      "2024" = "#4387E8"
+    )
+  ) +
+  labs(
+    title = "Comparaison des dépenses militaires en 2014 et 2024",
+    subtitle = "Part des dépenses militaires dans le PIB",
+    x = "Pays",
+    y = "Dépenses militaires (% du PIB)",
+    fill = "Année"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(
+      size = 13,
+      face = "bold",
+      hjust = 0.5
+    ),
+    plot.subtitle = element_text(
+      size = 11,
+      hjust = 0.5
+    ),
+    axis.text.x = element_text(size = 10),
+    plot.margin = margin(20, 20, 20, 20)
+  )
+
+diagramme
+```
+
+
+
+## 6.3. Présentation des résultats
+Le graphique permet d'observer une augmentation des dépenses militaires. Ceci est démontré par le pourcentage du PIB dans les trois pays étudiés entre 2014 et 2024. Toutefois, l'ampleur de cette progression varie considérablement d'un pays à l'autre.
+
+La Pologne se distingue par une hausse importante. Sa part du PIB consacrée aux dépenses militaires est passée d'environ 1,91 % en 2014 à 3,75 % en 2024. Cette augmentation devient particulièrement marquée à partir de 2023. L'Allemagne connaît également une progression en passant d'environ 1,13 % à 1,84 % sur la même période. Finalement, la France présente une évolution moins grande, sa part du PIB passant de 1,86 % à 2,01 %.
+
+La période suivant 2022 permet aussi de constater des différences entre les trajectoires nationales. Entre 2022 et 2024, les dépenses militaires en proportion du PIB augmentent nettement en Pologne et en Allemagne, tandis que la progression demeure moins importante en France. Les résultats montrent que les trois pays n'ont pas connu la même évolution en ce qui concerne leur effort militaire au cours de cette période.
+
+Le diagramme à barres permet de comparer la part du PIB consacrée aux dépenses militaires en 2014 et en 2024. Il met en évidence l'augmentation observée dans les trois pays, mais montre également les différences d'ampleur entre ceux-ci. La Pologne se démarque par la progression la plus importante, passant d'environ 1,91 % à 3,75 % du PIB. L'Allemagne connaît également une hausse notable, tandis que la progression de la France est moins grande. Cette comparaison confirme les tendances observées dans le graphique linéaire et permet de mieux visualiser les écarts entre les deux années.
+
+# 7. Discussion
+
+## 7.1. Retour sur les hypothèses
+Les résultats permettent aussi de revenir sur les trois hypothèses formulées au début de cette recherche. La première hypothèse, selon laquelle la part du PIB consacrée aux dépenses militaires a augmenté dans les trois pays entre 2014 et 2024, est vraie. Les données montrent une progression en France, en Allemagne et en Pologne. Toutefois, l'ampleur est différente pour chaque pays.
+La deuxième hypothèse, qui prévoyait une augmentation plus importante en Pologne qu'en France et en Allemagne, est aussi vraie. La Pologne présente la hausse la plus élevée comparée aux autres pays pour la même période de temps. 
+
+La troisième hypothèse était que les trois pays connaîtraient une augmentation plus importante après 2022. Ceci est vrai, par contre, les données montrent une progression importante en Pologne et en Allemagne entre 2022 et 2024, mais l'évolution de la France demeure beaucoup plus limitée. Il n'est donc pas possible de généraliser cette tendance aux trois pays. Dans l'ensemble, les résultats suggèrent que les dépenses militaires ont évolué différemment selon les pays, malgré le contexte européen.
+
+
+## 7.2. Limites de l'analyse
+Cette recherche comporte quand même certaines limites qui sont importantes à prendre en considération pour pouvoir interpréter les résultats. L'analyse regarde les dépenses militaires en pourcentage du PIB. Cet indicateur permet de comparer l'effort financier relatif des pays, mais ne représente pas directement les sommes dépensées ni les capacités militaires réelles de chaque État. Une variation du PIB peut également influencer cet indicateur, même lorsque les dépenses militaires évoluent peu. L'étude porte sur trois pays européens et ces cas permettent de comparer des trajectoires différentes, mais ils ne représentent pas l'ensemble des États européens. Enfin, l'analyse est descriptive et repose sur l'évolution des données entre 2014 et 2024. Elle permet d'observer des tendances et des changements, notamment après 2022, mais ne permet pas d'établir un lien de causalité direct entre l'invasion russe de l'Ukraine et l'augmentation des dépenses militaires.
+
+## 7.3. Évaluation des outils numériques utilisés
+Pour ce projet, j’ai utilisé plusieurs outils numériques pour réaliser les différentes étapes de la recherche, de la recherche documentaire à l'analyse des données. Le tableau suivant présente une évaluation de ces outils selon six critères qui ont été vus tout au long du cours, soit l'accessibilité, la communauté d'utilisateurs, la popularité dans le domaine, la compatibilité, la transparence et la réplicabilité et l'adaptabilité.
+
+
+
+Le tableau suivant compare les outils utilisés dans le cadre de ce projet selon les principaux critères de sélection abordés dans le cours.
+
+| Critère | Consensus | Google Scholar | Sofia | Zotero | R et Positron |
+|---|---|---|---|---|---|
+| Accessibilité | Gratuit, en ligne | Gratuit, en ligne | Accès universitaire | Gratuit | Gratuits |
+| Communauté d'utilisateurs | En croissance | Très importante | Communauté universitaire | Importante | Très importante |
+| Popularité dans mon domaine | Émergente | Très répandu | Répandu à l'université | Très répandu | Utilisés en sciences sociales |
+| Compatibilité | Recherche scientifique | Recherche scientifique | Ressources universitaires | Gestion bibliographique | Analyse et visualisation |
+| Transparence et réplicabilité | Plateforme propriétaire | Algorithme non public | Plateforme institutionnelle | Code source ouvert | Code source ouvert |
+| Adaptabilité et flexibilité | Recherche par questions | Recherche par mots-clés | Plusieurs bases de données | Organisation personnalisable | Analyses personnalisables |
+
+
+La compatibilité entre les outils a facilité le déroulement du projet. Les outils de recherche documentaire ont permis de repérer les publications, Zotero de les organiser, puis R et Positron de traiter les données et de produire les graphiques.
+
+La transparence et la réplicabilité permettent d'évaluer dans quelle mesure les outils donnent accès à leur fonctionnement et permettent de reproduire les résultats. R est un logiciel libre et à code source ouvert, ce qui permet de consulter, de modifier et de partager le code. Positron permet également de travailler avec des scripts qui conservent les étapes de l'analyse. À l'inverse, Consensus, Google Scholar et Sofia sont des plateformes propriétaires dont le fonctionnement interne et les algorithmes ne sont pas accessibles. Zotero est également un logiciel libre et à code source ouvert, ce qui favorise la transparence et le partage des références.
+
+L'adaptabilité et la flexibilité des outils ont permis de répondre aux différents besoins du projet. Les outils documentaires offrent différentes façons de rechercher l'information, tandis que R permet de modifier les traitements et les visualisations selon les objectifs de l'analyse. Ils sont aussi pour la plupart compatibles entre eux.
+
+La combinaison de ces outils a permis de réaliser les différentes étapes du projet de manière complémentaire. Leur choix repose sur leur accessibilité, leur utilité pour la recherche universitaire et leur capacité à soutenir une démarche de recherche transparente et reproductible.
+
+
+# 8. Conclusion
+Ce projet avait pour objectif d'étudier l'évolution des dépenses militaires de la France, de l'Allemagne et de la Pologne entre 2014 et 2024, pour observer les changements survenus dans un contexte de tensions sécuritaires croissantes en Europe. L'analyse des données du SIPRI montre que les trois pays ont augmenté la part de leur PIB consacrée aux dépenses militaires, mais à des degrés différents. La Pologne se démarque par la progression la plus importante, suivie de l'Allemagne, tandis que la hausse observée en France demeure plus limitée. Ces différences montrent que les États européens n'ont pas réagi de manière uniforme au changement de l'environnement sécuritaire. Enfin, ce projet m'a permis de mettre en pratique différentes étapes d'une recherche en sciences sociales, de la recherche documentaire à la collecte, au traitement et à la visualisation des données. 
+
+
+# 9. Bibliographie
+
+Christie, E. H., Buts, C., & Du Bois, C. (2024). Exploring the speed of change: European defence budgets in an age of danger. *Defense & Security Analysis, 40*(3), 319–340. https://doi.org/10.1080/14751798.2024.2361513
+
+Lee, B. T. F., Komšić, F., & Sims, J. P. (2024). The security dilemma and arms race dynamics in Europe’s response to the Russia-Ukraine conflict. *Journal of Strategic and Global Studies, 7*(2). https://doi.org/10.7454/jsgs.v7i2.1154
+
+Seliuchenko, N. Y., & Panchenko, A. V. (2023). Military expenditures of the most influential countries in the world during the military actions in Ukraine. *Management and Entrepreneurship in Ukraine: The Stages of Formation and Problems of Development, 5*(2), 343–350. https://doi.org/10.23939/smeu2023.02.343
+
+Stockholm International Peace Research Institute. (2025). *SIPRI Military Expenditure Database*. https://www.sipri.org/databases/milex
+
+Tian, N., Lopes da Silva, D., Béraud-Sudreau, L., Liang, X., Scarazzato, L., & Assis, A. (2023). Developments in military expenditure and the effects of the war in Ukraine. *Defence and Peace Economics, 34*(5), 547–562. https://doi.org/10.1080/10242694.2023.2221877
